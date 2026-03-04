@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Prediction System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🌤️</div>
+            <h1>Weather Prediction System</h1>
+            <p class="subtitle">Predict weather conditions using AI</p>
+        </div>
+
+        <form method="POST" class="form-card">
+            <div class="form-group">
+                <label for="city" class="form-label">
+                    <span class="label-icon">📍</span> City
+                </label>
+                <select name="city" id="city" class="form-input form-select" required>
+                    <option value="">Select a city</option>
+                    {% for c in cities %}
+                    <option value="{{ c }}" {% if c == city_selected %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date" class="form-label">
+                    <span class="label-icon">📅</span> Date
+                </label>
+                <input type="date" name="date" id="date" class="form-input" required value="{{ date_input or '' }}">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="temperature" class="form-label">
+                        <span class="label-icon">🌡️</span> Temperature (°C)
+                    </label>
+                    <input type="number" step="0.1" name="temperature" id="temperature" class="form-input" required value="{{ temperature_input or '' }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="humidity" class="form-label">
+                        <span class="label-icon">💧</span> Humidity (%)
+                    </label>
+                    <input type="number" step="0.1" name="humidity" id="humidity" class="form-input" required value="{{ humidity_input or '' }}">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <span></span> Predict Weather
+            </button>
+        </form>
+
+        {% if prediction %}
+        <div class="results-container">
+            <div class="result-card weather-prediction">
+                <div class="result-header">
+                    <h2>Prediction Result</h2>
+                    <div class="weather-emoji">
+                        {% if 'Sunny' in weather_condition or 'Clear' in weather_condition %}
+                            ☀️
+                        {% elif 'Rainy' in weather_condition or 'Rain' in weather_condition %}
+                            🌧️
+                        {% elif 'Cloudy' in weather_condition or 'Cloud' in weather_condition %}
+                            ☁️
+                        {% elif 'Snowy' in weather_condition or 'Snow' in weather_condition %}
+                            ❄️
+                        {% elif 'Stormy' in weather_condition or 'Storm' in weather_condition %}
+                            ⛈️
+                        {% else %}
+                            🌤️
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="result-content">
+                    <div class="result-main">
+                        <h3 class="weather-condition">{{ weather_condition }}</h3>
+                    </div>
+                    <div class="accuracy-box">
+                        <div class="accuracy-label">📊 Model Accuracy</div>
+                        <div class="accuracy-value">{{ accuracy }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
